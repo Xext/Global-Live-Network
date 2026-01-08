@@ -1,0 +1,365 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==================== 基础变量 ==================== */
+:root {
+  /* 背景色 - 深色主题 */
+  --background: oklch(0.07 0.005 265);
+  --foreground: oklch(0.95 0.01 265);
+
+  /* 卡片 */
+  --card: oklch(0.12 0.005 265);
+  --card-foreground: oklch(0.95 0.01 265);
+
+  /* 弹出层 */
+  --popover: oklch(0.14 0.005 265);
+  --popover-foreground: oklch(0.95 0.01 265);
+
+  /* 主色调 - 蓝紫渐变 */
+  --primary: oklch(0.65 0.18 260);
+  --primary-foreground: oklch(0.98 0 0);
+
+  /* 次要色 */
+  --secondary: oklch(0.22 0.01 265);
+  --secondary-foreground: oklch(0.95 0.01 265);
+
+  /* 静音色 */
+  --muted: oklch(0.25 0.01 265);
+  --muted-foreground: oklch(0.55 0.01 265);
+
+  /* 强调色 */
+  --accent: oklch(0.28 0.01 265);
+  --accent-foreground: oklch(0.95 0.01 265);
+
+  /* 状态色 */
+  --success: oklch(0.72 0.19 155);
+  --warning: oklch(0.78 0.18 75);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  /* 边框 & 输入框 */
+  --border: oklch(0.25 0.01 265);
+  --input: oklch(0.22 0.01 265);
+  --ring: oklch(0.65 0.18 260);
+
+  /* 图表色 */
+  --chart-1: oklch(0.65 0.22 260);
+  --chart-2: oklch(0.72 0.19 155);
+  --chart-3: oklch(0.78 0.18 75);
+  --chart-4: oklch(0.65 0.22 25);
+  --chart-5: oklch(0.68 0.20 320);
+
+  /* 圆角 */
+  --radius: 0.75rem;
+
+  /* 侧边栏 */
+  --sidebar: oklch(0.10 0.005 265);
+  --sidebar-foreground: oklch(0.85 0.01 265);
+  --sidebar-primary: oklch(0.65 0.18 260);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.18 0.01 265);
+  --sidebar-accent-foreground: oklch(0.85 0.01 265);
+  --sidebar-border: oklch(0.22 0.01 265);
+  --sidebar-ring: oklch(0.45 0.10 260);
+}
+
+/* ==================== 主题映射 ==================== */
+@theme inline {
+  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ==================== 基础样式 ==================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* 选中文本样式 */
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-600;
+  }
+
+  /* Firefox 滚动条 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.35 0.01 265) transparent;
+  }
+}
+
+/* ==================== 动画 ==================== */
+@layer utilities {
+  /* 渐入动画 */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 脉冲发光 */
+  .animate-glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%,
+    100% {
+      opacity: 0.5;
+      filter: blur(20px);
+    }
+    50% {
+      opacity: 0.8;
+      filter: blur(30px);
+    }
+  }
+
+  /* 滑入动画 */
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 缩放弹入 */
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out forwards;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* 状态指示器脉冲 */
+  .animate-status-pulse {
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes statusPulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 currentColor;
+    }
+    50% {
+      box-shadow: 0 0 0 4px transparent;
+    }
+  }
+
+  /* 数字滚动效果 */
+  .animate-number-roll {
+    animation: numberRoll 0.3s ease-out;
+  }
+
+  @keyframes numberRoll {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* 骨架屏闪烁 */
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.18 0.01 265) 0%,
+      oklch(0.25 0.01 265) 50%,
+      oklch(0.18 0.01 265) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* ==================== 玻璃态效果 ==================== */
+@layer utilities {
+  .glass {
+    @apply bg-slate-900/50 backdrop-blur-xl border border-slate-800/50;
+  }
+
+  .glass-hover {
+    @apply hover:bg-slate-800/50 hover:border-slate-700/50 transition-all duration-300;
+  }
+}
+
+/* ==================== 渐变文本 ==================== */
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-success {
+    @apply bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-warning {
+    @apply bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-danger {
+    @apply bg-gradient-to-r from-rose-400 to-red-400 bg-clip-text text-transparent;
+  }
+}
+
+/* ==================== 卡片悬停效果 ==================== */
+@layer utilities {
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+    @apply hover:shadow-xl hover:shadow-black/10;
+    @apply hover:-translate-y-0.5;
+  }
+
+  .card-glow {
+    position: relative;
+  }
+
+  .card-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      oklch(0.65 0.18 260 / 0.3),
+      transparent 50%,
+      oklch(0.68 0.20 320 / 0.3)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card-glow:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ==================== 响应式辅助 ==================== */
+@layer utilities {
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
