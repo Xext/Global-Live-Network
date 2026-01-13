@@ -123,7 +123,7 @@ export function WebsiteMonitor() {
               linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
               linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
             `,
-            backgroundSize: "50px 50px",
+            backgroundSize: '50px 50px',
           }}
         />
         {/* 渐变光晕 */}
@@ -145,10 +145,11 @@ export function WebsiteMonitor() {
               </div>
               <div>
                 <h1 className="text-lg font-bold bg-gradient-to-r from-slate-100 to-slate-300 bg-clip-text text-transparent">
-                  Global Website Monitor
+                  Is it fast?
                 </h1>
                 <p className="text-xs text-slate-500 hidden sm:block">
-                  Real-time connectivity from your network
+                  Global Website Monitor & Real-time connectivity from your
+                  network
                 </p>
               </div>
             </div>
@@ -161,10 +162,12 @@ export function WebsiteMonitor() {
                 <button
                   onClick={() => setAutoRefresh(!autoRefresh)}
                   className={`text-xs font-medium transition-colors ${
-                    autoRefresh ? "text-emerald-400" : "text-slate-500"
+                    autoRefresh ? 'text-emerald-400' : 'text-slate-500'
                   }`}
                 >
-                  {autoRefresh ? `Next refresh: ${countdown}s` : "Auto-refresh off"}
+                  {autoRefresh
+                    ? `Next refresh: ${countdown}s`
+                    : 'Auto-refresh off'}
                 </button>
               </div>
 
@@ -184,7 +187,9 @@ export function WebsiteMonitor() {
                 disabled={isLoading}
                 className="gap-2 bg-slate-900/50 border-slate-700 hover:bg-slate-800 hover:border-slate-600"
               >
-                <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
+                <RefreshCw
+                  className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`}
+                />
                 <span className="hidden sm:inline">Refresh</span>
               </Button>
             </div>
@@ -200,12 +205,17 @@ export function WebsiteMonitor() {
               <Info className="w-5 h-5 text-blue-400" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-slate-200">Important Information</h3>
+              <h3 className="text-sm font-semibold text-slate-200">
+                Important Information
+              </h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                All test results are measured from{" "}
-                <span className="text-blue-400 font-medium">your current network environment</span>.
-                Results do not represent global availability. This tool does not use proxies, VPNs, or
-                accelerators. No user data is collected or transmitted.
+                All test results are measured from{' '}
+                <span className="text-blue-400 font-medium">
+                  your current network environment
+                </span>
+                . Results do not represent global availability. This tool does
+                not use proxies, VPNs, or accelerators. No user data is
+                collected or transmitted.
               </p>
             </div>
           </div>
@@ -219,7 +229,9 @@ export function WebsiteMonitor() {
             <div className="relative p-4 rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-slate-500 uppercase tracking-wider">Total Services</p>
+                  <p className="text-xs text-slate-500 uppercase tracking-wider">
+                    Total Services
+                  </p>
                   <p className="text-3xl font-bold mt-1 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                     {summary.total}
                   </p>
@@ -237,8 +249,12 @@ export function WebsiteMonitor() {
             <div className="relative p-4 rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-slate-500 uppercase tracking-wider">Online</p>
-                  <p className="text-3xl font-bold mt-1 text-emerald-400">{summary.up}</p>
+                  <p className="text-xs text-slate-500 uppercase tracking-wider">
+                    Online
+                  </p>
+                  <p className="text-3xl font-bold mt-1 text-emerald-400">
+                    {summary.up}
+                  </p>
                 </div>
                 <div className="relative">
                   <div className="absolute inset-0 bg-emerald-400 rounded-full animate-ping opacity-20" />
@@ -254,8 +270,12 @@ export function WebsiteMonitor() {
             <div className="relative p-4 rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-slate-500 uppercase tracking-wider">Slow</p>
-                  <p className="text-3xl font-bold mt-1 text-amber-400">{summary.degraded}</p>
+                  <p className="text-xs text-slate-500 uppercase tracking-wider">
+                    Slow
+                  </p>
+                  <p className="text-3xl font-bold mt-1 text-amber-400">
+                    {summary.degraded}
+                  </p>
                 </div>
                 <AlertTriangle className="w-6 h-6 text-amber-400 opacity-50" />
               </div>
@@ -268,8 +288,12 @@ export function WebsiteMonitor() {
             <div className="relative p-4 rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-slate-500 uppercase tracking-wider">Unreachable</p>
-                  <p className="text-3xl font-bold mt-1 text-rose-400">{summary.down}</p>
+                  <p className="text-xs text-slate-500 uppercase tracking-wider">
+                    Unreachable
+                  </p>
+                  <p className="text-3xl font-bold mt-1 text-rose-400">
+                    {summary.down}
+                  </p>
                 </div>
                 <WifiOff className="w-6 h-6 text-rose-400 opacity-50" />
               </div>
@@ -282,11 +306,15 @@ export function WebsiteMonitor() {
             <div className="relative p-4 rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-slate-500 uppercase tracking-wider">Avg Latency</p>
+                  <p className="text-xs text-slate-500 uppercase tracking-wider">
+                    Avg Latency
+                  </p>
                   <p className="text-3xl font-bold mt-1 text-cyan-400">
-                    {summary.avgLatency !== null ? `${summary.avgLatency}` : "—"}
+                    {summary.avgLatency !== null
+                      ? `${summary.avgLatency}`
+                      : '—'}
                     <span className="text-lg font-normal text-slate-500">
-                      {summary.avgLatency !== null ? "ms" : ""}
+                      {summary.avgLatency !== null ? 'ms' : ''}
                     </span>
                   </p>
                 </div>
@@ -297,40 +325,47 @@ export function WebsiteMonitor() {
         </div>
 
         {/* 按类别展示服务 */}
-        {(Object.entries(categorizedResults) as [ServiceCategory, MonitorResult[]][]).map(
-          ([category, categoryResults]) => {
-            const CategoryIcon = CATEGORY_ICONS[category]
-            const categoryLabel = CATEGORY_LABELS[category]
-            const categoryUp = categoryResults.filter((r) => r.status === "up").length
-            const categoryTotal = categoryResults.length
+        {(
+          Object.entries(categorizedResults) as [
+            ServiceCategory,
+            MonitorResult[]
+          ][]
+        ).map(([category, categoryResults]) => {
+          const CategoryIcon = CATEGORY_ICONS[category];
+          const categoryLabel = CATEGORY_LABELS[category];
+          const categoryUp = categoryResults.filter(
+            (r) => r.status === 'up'
+          ).length;
+          const categoryTotal = categoryResults.length;
 
-            return (
-              <section key={category} className="mb-10">
-                {/* 类别标题 */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-slate-800/50 border border-slate-700/50">
-                      <CategoryIcon className="w-5 h-5 text-slate-400" />
-                    </div>
-                    <div>
-                      <h2 className="text-lg font-semibold text-slate-200">{categoryLabel}</h2>
-                      <p className="text-xs text-slate-500">
-                        {categoryUp}/{categoryTotal} accessible
-                      </p>
-                    </div>
+          return (
+            <section key={category} className="mb-10">
+              {/* 类别标题 */}
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                    <CategoryIcon className="w-5 h-5 text-slate-400" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-semibold text-slate-200">
+                      {categoryLabel}
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      {categoryUp}/{categoryTotal} accessible
+                    </p>
                   </div>
                 </div>
+              </div>
 
-                {/* 服务卡片网格 */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {categoryResults.map((result) => (
-                    <ServiceCard key={result.name} result={result} />
-                  ))}
-                </div>
-              </section>
-            )
-          }
-        )}
+              {/* 服务卡片网格 */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {categoryResults.map((result) => (
+                  <ServiceCard key={result.name} result={result} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
 
         {/* 技术说明 */}
         <section className="mt-16 mb-8">
@@ -339,7 +374,9 @@ export function WebsiteMonitor() {
               <div className="p-2 rounded-xl bg-slate-800/50">
                 <Sparkles className="w-5 h-5 text-purple-400" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-200">Technical Information</h3>
+              <h3 className="text-lg font-semibold text-slate-200">
+                Technical Information
+              </h3>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -354,19 +391,19 @@ export function WebsiteMonitor() {
                     <li>
                       <code className="text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">
                         Image Loading
-                      </code>{" "}
+                      </code>{' '}
                       — Load favicon/image to verify reachability
                     </li>
                     <li>
                       <code className="text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">
                         Fetch API (no-cors)
-                      </code>{" "}
+                      </code>{' '}
                       — Test connectivity without reading response
                     </li>
                     <li>
                       <code className="text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">
                         Resource Timing API
-                      </code>{" "}
+                      </code>{' '}
                       — Collect detailed timing metrics when available
                     </li>
                   </ul>
@@ -379,16 +416,16 @@ export function WebsiteMonitor() {
                   </h4>
                   <ul className="text-xs text-slate-500 space-y-1.5 ml-6">
                     <li>
-                      <strong className="text-slate-400">Latency</strong> — Approximate total time
-                      (DNS + TCP + TLS + HTTP roundtrip)
+                      <strong className="text-slate-400">Latency</strong> —
+                      Approximate total time (DNS + TCP + TLS + HTTP roundtrip)
                     </li>
                     <li>
-                      <strong className="text-slate-400">TTFB</strong> — Time to First Byte
-                      (approximate, user-perceived)
+                      <strong className="text-slate-400">TTFB</strong> — Time to
+                      First Byte (approximate, user-perceived)
                     </li>
                     <li>
-                      <strong className="text-slate-400">Load Time</strong> — Total resource load
-                      duration
+                      <strong className="text-slate-400">Load Time</strong> —
+                      Total resource load duration
                     </li>
                   </ul>
                 </div>
@@ -404,16 +441,18 @@ export function WebsiteMonitor() {
                   <ul className="text-xs text-slate-500 space-y-1.5 ml-6">
                     <li>
                       <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-2" />
-                      <strong className="text-emerald-400">Online</strong> — Response within 3000ms
+                      <strong className="text-emerald-400">Online</strong> —
+                      Response within 3000ms
                     </li>
                     <li>
                       <span className="inline-block w-2 h-2 rounded-full bg-amber-400 mr-2" />
-                      <strong className="text-amber-400">Slow</strong> — Response exceeds 3000ms
+                      <strong className="text-amber-400">Slow</strong> —
+                      Response exceeds 3000ms
                     </li>
                     <li>
                       <span className="inline-block w-2 h-2 rounded-full bg-rose-400 mr-2" />
-                      <strong className="text-rose-400">Unreachable</strong> — Timeout (10s) or
-                      connection failed
+                      <strong className="text-rose-400">Unreachable</strong> —
+                      Timeout (10s) or connection failed
                     </li>
                   </ul>
                 </div>
@@ -425,7 +464,9 @@ export function WebsiteMonitor() {
                   </h4>
                   <ul className="text-xs text-slate-500 space-y-1.5 ml-6">
                     <li>Cannot read HTTP status codes (CORS restriction)</li>
-                    <li>Cannot perform ICMP Ping (not supported in browsers)</li>
+                    <li>
+                      Cannot perform ICMP Ping (not supported in browsers)
+                    </li>
                     <li>Detailed timing requires Timing-Allow-Origin header</li>
                     <li>Results affected by CDN caching and local network</li>
                   </ul>
@@ -439,14 +480,16 @@ export function WebsiteMonitor() {
                 Disclaimer
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                This monitoring tool operates entirely in your browser. All measurements reflect{" "}
+                This monitoring tool operates entirely in your browser. All
+                measurements reflect{' '}
                 <strong className="text-slate-400">
                   your current network environment and geographic location
                 </strong>
-                . Results may differ from other locations or networks. This tool does not claim to
-                represent the actual uptime or global availability of any service. No warranty is
-                provided. For production monitoring, please use dedicated infrastructure monitoring
-                services.
+                . Results may differ from other locations or networks. This tool
+                does not claim to represent the actual uptime or global
+                availability of any service. No warranty is provided. For
+                production monitoring, please use dedicated infrastructure
+                monitoring services.
               </p>
             </div>
           </div>
@@ -455,14 +498,17 @@ export function WebsiteMonitor() {
         {/* 页脚 */}
         <footer className="text-center py-8 border-t border-slate-800/50">
           <p className="text-xs text-slate-600">
-            Pure frontend implementation • No backend required • No data collection
+            Pure frontend implementation • No backend required • No data
+            collection
           </p>
           <p className="text-xs text-slate-700 mt-2">
-            Built with{" "}
-            <span className="text-slate-500">Web Performance API + Resource Timing</span>
+            Built with{' '}
+            <span className="text-slate-500">
+              Web Performance API + Resource Timing
+            </span>
           </p>
         </footer>
       </main>
     </div>
-  )
+  );
 }

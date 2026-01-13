@@ -19,53 +19,55 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Global Website Monitor | Real-time Network Status Dashboard",
+  title: 'Global Website Monitor | Real-time Network Status Dashboard',
   description:
-    "Monitor the accessibility and performance of major global websites from your current network. Pure frontend implementation with no backend required. Check AI services, video platforms, search engines and more.",
+    'Monitor the accessibility and performance of major global websites from your current network. Pure frontend implementation with no backend required. Check AI services, video platforms, search engines and more.',
   keywords: [
-    "website monitor",
-    "network status",
-    "uptime checker",
-    "latency test",
-    "ChatGPT status",
-    "YouTube status",
-    "frontend monitoring",
-    "web performance",
+    'website monitor',
+    'network status',
+    'uptime checker',
+    'latency test',
+    'ChatGPT status',
+    'YouTube status',
+    'frontend monitoring',
+    'web performance',
   ],
-  authors: [{ name: "Website Monitor" }],
-  creator: "Website Monitor",
-  publisher: "Website Monitor",
-  robots: "index, follow",
+  authors: [{ name: 'Website Monitor' }],
+  creator: 'Website Monitor',
+  publisher: 'Website Monitor',
+  robots: 'index, follow',
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    title: "Global Website Monitor",
-    description: "Real-time monitoring and speed testing for global websites from your network",
-    siteName: "Global Website Monitor",
+    type: 'website',
+    locale: 'en_US',
+    title: 'Global Website Monitor',
+    description:
+      'Real-time monitoring and speed testing for global websites from your network',
+    siteName: 'Global Website Monitor',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Global Website Monitor",
-    description: "Real-time monitoring and speed testing for global websites from your network",
+    card: 'summary_large_image',
+    title: 'Global Website Monitor',
+    description:
+      'Real-time monitoring and speed testing for global websites from your network',
   },
   icons: {
     icon: [
+      // {
+      //   url: "/icon-light-32x32.png",
+      //   media: "(prefers-color-scheme: light)",
+      // },
+      // {
+      //   url: "/icon-dark-32x32.png",
+      //   media: "(prefers-color-scheme: dark)",
+      // },
       {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
+        url: '/icon.png',
+        type: 'image/png',
       },
     ],
-    apple: "/apple-icon.png",
+    apple: '/icon.png',
   },
-}
+};
 
 export const viewport: Viewport = {
   themeColor: [
